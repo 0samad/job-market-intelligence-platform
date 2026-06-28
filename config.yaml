@@ -1,0 +1,81 @@
+# Job Market Intelligence Platform - Configuration
+
+app:
+  name: "Job Market Intelligence Platform"
+  version: "1.0.0"
+  debug: false
+  secret_key: "${SECRET_KEY:-change-me-in-production}"
+
+database:
+  uri: "sqlite:///data/jobs.db"
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+
+scraper:
+  user_agent: "JobMarketIntelligence/1.0 (+https://github.com/yourusername/job-market-intelligence)"
+  request_delay: 2.0
+  timeout: 30
+  max_retries: 3
+  sources:
+    kaggle:
+      enabled: true
+      dataset_id: "arshkon/linkedin-job-postings"
+    adzuna:
+      enabled: false
+      app_id: "${ADZUNA_APP_ID:-}"
+      api_key: "${ADZUNA_API_KEY:-}"
+      base_url: "https://api.adzuna.com/v1/api/jobs"
+    usajobs:
+      enabled: false
+      api_key: "${USAJOBS_API_KEY:-}"
+      email: "${USAJOBS_EMAIL:-}"
+      base_url: "https://data.usajobs.gov/api"
+    remoteok:
+      enabled: false
+      base_url: "https://remoteok.com/api"
+
+analysis:
+  top_n_skills: 50
+  top_n_companies: 30
+  top_n_cities: 30
+  min_skill_frequency: 2
+  co_occurrence_threshold: 2
+  association_min_support: 0.01
+  association_min_confidence: 0.3
+
+ml:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  models:
+    random_forest:
+      n_estimators: 300
+      max_depth: 20
+      min_samples_leaf: 5
+    xgboost:
+      n_estimators: 300
+      max_depth: 10
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+    lightgbm:
+      n_estimators: 300
+      max_depth: -1
+      num_leaves: 31
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+
+dashboard:
+  theme: "dark"
+  page_title: "Job Market Intelligence"
+  page_icon: "\U0001F4CA"
+  layout: "wide"
+  initial_sidebar_state: "expanded"
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level:<8} | {name}:{function}:{line} - {message}"
+  rotation: "10 MB"
+  retention: "30 days"

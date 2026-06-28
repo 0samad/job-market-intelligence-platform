@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.so
+
+# Virtual Environment
+venv/
+.venv/
+env/
+virtualenv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment
+.env
+.env.local
+*.env
+
+# Data
+data/raw/*
+data/processed/*
+data/*.db
+data/*.sqlite3
+data/exports/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/exports/.gitkeep
+
+# Models
+models/saved/*.joblib
+models/saved/metrics.json
+!models/saved/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Streamlit
+.streamlit/
+
+# Reports
+*.pdf
+*.html
+
+# Notebooks (output)
+notebooks/.ipynb_checkpoints/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Config
+config.local.yaml
